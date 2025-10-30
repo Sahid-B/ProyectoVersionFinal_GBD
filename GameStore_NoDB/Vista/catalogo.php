@@ -1,7 +1,6 @@
 <?php
 // GameStore_NoDB/Vista/catalogo.php
 require_once '../Modelo/memoria.php';
-session_start();
 include 'header.php';
 
 // --- Filtering and Sorting Logic ---
@@ -57,14 +56,14 @@ $juegos_en_pagina = array_slice($juegos, $offset, $juegos_por_pagina);
     <p class="text-muted">Se encontraron <?php echo $total_juegos; ?> juegos.</p>
 
     <!-- Filter and Sort Form -->
-    <form action="catalogo.php" method="GET" class="mb-4 p-3 bg-light border rounded">
+    <form action="catalogo.php" method="GET" class="mb-4 p-3 filter-bar border rounded">
         <div class="row g-3">
             <div class="col-md-4">
-                <label for="busqueda" class="form-label">Buscar por nombre</label>
+                <label for="busqueda" class="form-label text-white">Buscar por nombre</label>
                 <input type="text" class="form-control" id="busqueda" name="busqueda" placeholder="E.g., Cyberpunk" value="<?php echo htmlspecialchars($busqueda); ?>">
             </div>
             <div class="col-md-3">
-                <label for="genero" class="form-label">Género</label>
+                <label for="genero" class="form-label text-white">Género</label>
                 <select class="form-select" id="genero" name="genero">
                     <option value="">Todos</option>
                     <?php foreach ($generos as $g): ?>
@@ -75,7 +74,7 @@ $juegos_en_pagina = array_slice($juegos, $offset, $juegos_por_pagina);
                 </select>
             </div>
             <div class="col-md-3">
-                <label class="form-label">Ordenar por</label>
+                <label class="form-label text-white">Ordenar por</label>
                 <select class="form-select" name="orden">
                     <option value="nombre_asc" <?php if ($orden === 'nombre_asc') echo 'selected'; ?>>Nombre (A-Z)</option>
                     <option value="nombre_desc" <?php if ($orden === 'nombre_desc') echo 'selected'; ?>>Nombre (Z-A)</option>
